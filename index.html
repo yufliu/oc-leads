@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OC-Leads</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">OC-Leads</div>
+    <nav class="nav">
+      <button id="nav-leads" class="nav-btn active">Lead Board</button>
+      <button id="nav-people" class="nav-btn">People</button>
+    </nav>
+    <div id="name-bar" class="name-bar">
+      <span id="current-name" class="muted"></span>
+    </div>
+  </header>
+
+  <main>
+    <!-- LEAD BOARD -->
+    <section id="view-leads" class="view">
+      <div class="toolbar">
+        <button id="add-lead-btn" class="primary">+ Add Lead</button>
+        <div id="lead-filters" class="filters"></div>
+        <label class="archive-toggle">
+          <input type="checkbox" id="show-archived" /> show archived
+        </label>
+      </div>
+      <div id="counts-strip" class="counts"></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>City</th><th>Bd/Ba</th><th>Length</th><th>Move-in</th>
+              <th>Budget</th><th>Who pays</th><th>Status</th><th>Priority</th>
+              <th>By</th><th>Created</th>
+            </tr>
+          </thead>
+          <tbody id="leads-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PEOPLE / OUTREACH -->
+    <section id="view-people" class="view hidden">
+      <div id="people-gate" class="gate">
+        <h2>People / Outreach</h2>
+        <p class="muted">Enter the PIN to view your network.</p>
+        <input id="pin-input" type="password" placeholder="PIN" />
+        <button id="pin-submit" class="primary">Unlock</button>
+        <p id="pin-error" class="error hidden">Wrong PIN, try again.</p>
+      </div>
+      <div id="people-content" class="hidden">
+        <div class="toolbar">
+          <button id="add-contact-btn" class="primary">+ Add Person</button>
+          <div id="contact-filters" class="filters"></div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th><th>Company/Role</th><th>Type</th><th>Tier</th>
+                <th>Status</th><th>Area</th><th>Last contact</th><th>Next follow-up</th>
+              </tr>
+            </thead>
+            <tbody id="contacts-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- LEAD MODAL -->
+  <div id="lead-modal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Add Lead</h3>
+      <form id="lead-form"></form>
+    </div>
+  </div>
+
+  <!-- CONTACT MODAL -->
+  <div id="contact-modal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Add Person</h3>
+      <form id="contact-form"></form>
+    </div>
+  </div>
+
+  <!-- NAME PROMPT -->
+  <div id="name-modal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Who are you?</h3>
+      <p class="muted">Used to tag leads you enter.</p>
+      <div id="name-options"></div>
+      <input id="name-input" placeholder="or type your name" />
+      <button id="name-save" class="primary">Continue</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
